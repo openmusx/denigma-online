@@ -230,7 +230,7 @@ withAllocatedInput(deepStackInput, deepStackName, (dataPointer, namePointer) => 
 
 const legacyResources = finalizeResources(Module, [
   { kind: 0, name: 'MacSymbolFonts.txt', bytes: new TextEncoder().encode('Maestro\nPetaluma\n') },
-  { kind: 1, name: 'Example.xml', bytes: new TextEncoder().encode('<Finale/>') },
+  { kind: 1, name: 'Example.xml', bytes: new TextEncoder().encode('<FinaleNameDocument/>') },
   { kind: 2, name: 'conversion.txt', bytes: new TextEncoder().encode('// empty table\n') },
   { kind: 3, name: 'Example.soundmap', bytes: new TextEncoder().encode('<Soundmap/>') },
   { kind: 4, name: 'catalog.xml', bytes: new TextEncoder().encode('<InstrumentCatalog/>') }

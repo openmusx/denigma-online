@@ -75,6 +75,7 @@ const moduleUrl = await emit('denigma', 'js', moduleSource);
 const buildVersion = hash(Buffer.concat([wasm, moduleSource]));
 const denigmaOnlineCommit = repositoryCommit();
 
+const osmdPackage = JSON.parse(await readFile(join(root, 'node_modules', 'opensheetmusicdisplay', 'package.json'), 'utf8'));
 const osmdSource = await readFile(join(root, 'node_modules', 'opensheetmusicdisplay', 'build', 'opensheetmusicdisplay.min.js'));
 const osmdUrl = await emit('osmd', 'js', osmdSource);
 const osmdGzip = gzipSync(osmdSource, { level: 9 });
@@ -160,6 +161,7 @@ let html = await readFile(join(source, 'index.html'), 'utf8');
 html = html
   .replace('__STYLES_URL__', stylesUrl)
   .replace('__APP_URL__', appUrl)
+  .replace('__OSMD_VERSION__', osmdPackage.version)
   .replace('__VIRITURA_VERSION__', virituraManifest.scoreViewerVersion);
 await writeFile(join(dist, 'index.html'), resourceCsp(html));
 await cp(join(root, 'LICENSE'), join(dist, 'LICENSE.txt'));

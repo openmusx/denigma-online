@@ -13,7 +13,7 @@ const workerUrl = new URL(`../dist/${manifest.worker}`, import.meta.url).href;
 const legacy = await readFile(new URL('data/F100-note.mus', import.meta.url));
 const modern = await readFile(new URL('data/linked-parts.musx', import.meta.url));
 const synthetic = [
-  [0, 'MacSymbolFonts.txt', 'Maestro\n'], [1, 'Example.xml', '<Finale/>'],
+  [0, 'MacSymbolFonts.txt', 'Maestro\n'], [1, 'Example.xml', '<FinaleNameDocument/>'],
   [2, 'conversion.txt', '// empty table\n'], [3, 'Example.soundmap', '<Soundmap/>'], [4, 'catalog.xml', '<InstrumentCatalog/>']
 ].map(([kind, name, text]) => ({ kind, name, bytes: new TextEncoder().encode(text) }));
 
@@ -21,7 +21,7 @@ const { openResourceArchive } = await import(new URL(`../dist/${manifest.resourc
 const supportZip = new JSZip();
 for (const { name, bytes } of synthetic) supportZip.file(`v1/${name}`, bytes);
 const archiveFile = await openResourceArchive(await supportZip.generateAsync({ type: 'uint8array', compression: 'DEFLATE' }));
-assert.equal(new TextDecoder().decode(await archiveFile('v1/Example.xml')), '<Finale/>');
+assert.equal(new TextDecoder().decode(await archiveFile('v1/Example.xml')), '<FinaleNameDocument/>');
 await assert.rejects(archiveFile('v1/missing.xml'), /missing/);
 
 function spawn(wasmModule, resourceCache) {

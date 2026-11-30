@@ -142,7 +142,7 @@ export async function renderMusicXmlPreview(container, musicXml, pageSize) {
     pageSize: validPageSize,
     destroy() {
       resizeObserver?.disconnect();
-      renderer.clear();
+      renderer.destroy();
       renderSurface.remove();
       container.style.maxHeight = '';
     }
