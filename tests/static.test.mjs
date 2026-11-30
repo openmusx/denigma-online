@@ -33,7 +33,7 @@ test('HTML has privacy, status, accessible labels, and issue links', async () =>
   assert.match(html, /id="printPreview"[^>]*disabled>Print…<\/button>/);
   assert.match(html, /Looks wrong\?<\/strong> Open the downloaded <span id="previewGuidanceFormat">MusicXML<\/span> in your music app before reporting a problem\./);
   assert.match(html, /id="previewScoreLabel"[^>]*hidden>Show <select id="previewScore"><\/select><\/label>/);
-  assert.match(html, /id="previewLicenseOsmd"[^>]*>Preview rendering by OpenSheetMusicDisplay 2\.1\.1/);
+  assert.match(html, /id="previewLicenseOsmd"[^>]*>Preview rendering by OpenSheetMusicDisplay __OSMD_VERSION__/);
   assert.match(html, /href="\.\/LICENSE-OSMD\.txt"/);
   assert.match(html, /id="previewLicenseViritura"[^>]*hidden>Preview rendering by the Viritura score viewer __VIRITURA_VERSION__/);
   assert.match(html, /href="\.\/LICENSE-Viritura\.txt"/);
@@ -207,9 +207,10 @@ test('MNX previews lazy-load the pinned Viritura score viewer', async () => {
   assert.match(build, /\['wasm', 'fonts'\]/);
   assert.match(build, /__VIRITURA_VIEWER_URL__/);
   assert.match(build, /__VIRITURA_VERSION__/);
+  assert.match(build, /__OSMD_VERSION__/);
   assert.match(build, /LICENSE-Viritura\.txt/);
   assert.match(build, /OFL-1\.1\.txt/);
-  assert.match(cmake, /set\(VIRITURA_REVISION_PIN "score-engine-v\d+\.\d+\.\d+"\)/);
+  assert.match(cmake, /set\(VIRITURA_REVISION_PIN "(score-engine-v\d+\.\d+\.\d+|[0-9a-f]{40})"\)/);
   assert.match(cmake, /scripts\/fetch-viritura-viewer\.mjs/);
   assert.match(apache, /m#\/assets\/viritura\\\.\[0-9a-f\]\{12\}\/#/);
   assert.match(apache, /RewriteRule \^\(\.\+\\\.\(wasm\|js\|otf\)\)\$ \$1\.gz/);
