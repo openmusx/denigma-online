@@ -13,7 +13,7 @@ endif()
 # effect. A cached DENIGMA_GIT_TAG would shadow the new value in an existing
 # build tree, which is why overrides use separate cache entries instead.
 set(DENIGMA_GIT_REPOSITORY_PIN "https://github.com/openmusx/denigma.git")
-set(DENIGMA_GIT_TAG_PIN "dd10001a4e158abf23affe12214bdeca550a8b26")
+set(DENIGMA_GIT_TAG_PIN "5bcb5184b06a5d17fe5cb030b2bd0e953c5fb56a")
 
 set(DENIGMA_GIT_REPOSITORY_OVERRIDE "" CACHE STRING
     "Override the pinned Denigma repository")
@@ -43,7 +43,7 @@ endforeach()
 # is a score-engine-v<version> release tag or a commit on Viritura's main branch;
 # like Denigma's, it is a plain variable so that editing it here takes effect.
 set(VIRITURA_GIT_REPOSITORY_PIN "https://github.com/Viritura/Viritura.git")
-set(VIRITURA_REVISION_PIN "49a13b5c1e9e94a281dccd7ba839831188ed48dc")
+set(VIRITURA_REVISION_PIN "2d3bb82a923c2db2c0944cecf1bdd0f621c7dae9")
 
 set(VIRITURA_GIT_REPOSITORY_OVERRIDE "" CACHE STRING
     "Override the pinned Viritura repository")
