@@ -374,7 +374,8 @@ Users can review the copied text before putting it in an issue.
 
 The baseline workflow uses standard file inputs, `ArrayBuffer`, Web Workers,
 WebAssembly, `Blob`, object URLs, and download links. It is intended for current
-desktop Firefox, Chrome, Edge, and Safari.
+desktop Firefox, Chrome, Edge, and Safari. The Denigma module uses WebAssembly
+exception handling, which needs at least Chrome 95, Firefox 100, or Safari 15.2.
 
 Chromium browsers can show a native-style save picker. Firefox and Safari use
 the download fallback. Multiple MusicXML results are listed separately and can
