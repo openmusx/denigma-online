@@ -155,7 +155,7 @@ function convert(options) {
         selections.length,
         0, // writeGapReport: the site never reads the MNX gap report
         options.validate ? 1 : 0,
-        0, // dropUnknownArticulations
+        options.dropUnknownArticulations ? 1 : 0,
         resourceHandle
       );
       if (!resultPointer) throw new Error('Denigma did not return a conversion result.');

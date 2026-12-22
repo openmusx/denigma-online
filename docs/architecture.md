@@ -34,7 +34,7 @@ Existing meaningful options are:
 
 | Format | Denigma options exposed by the site |
 | --- | --- |
-| MusicXML | `includeTempoTool`, `allFontsAvailable`, `useFinaleRestPosition`, `cueLayer`, score/linked-part selection |
+| MusicXML | `includeTempoTool`, `allFontsAvailable`, `useFinaleRestPosition`, `dropUnknownArticulations`, `cueLayer`, score/linked-part selection |
 | MNX | `includeTempoTool`, `indentSpaces`, `cueLayer` |
 | EnigmaXML | None |
 

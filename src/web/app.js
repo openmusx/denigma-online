@@ -167,6 +167,7 @@ function settingsSnapshot() {
     musicxmlTempo: elements.musicxmlTempo.checked,
     musicxmlAllFonts: elements.musicxmlAllFonts.checked,
     musicxmlFinaleRestPosition: elements.musicxmlFinaleRestPosition.checked,
+    musicxmlDropUnknownArticulations: elements.musicxmlDropUnknownArticulations.checked,
     musicxmlCueLayer: elements.musicxmlCueLayer.value,
     musicxmlPitchDisplay: elements.musicxmlPitchDisplay.value,
     mnxTempo: elements.mnxTempo.checked,
@@ -189,7 +190,8 @@ function restoreSettings() {
     const saved = JSON.parse(localStorage.getItem(SETTINGS_STORAGE_KEY) || 'null');
     if (!saved || typeof saved !== 'object') return;
     if (Object.hasOwn(FORMATS, saved.format)) elements.format.value = saved.format;
-    for (const id of ['musicxmlTempo', 'musicxmlAllFonts', 'musicxmlFinaleRestPosition', 'mnxTempo', 'mnxPretty', 'mnxValidate']) {
+    for (const id of ['musicxmlTempo', 'musicxmlAllFonts', 'musicxmlFinaleRestPosition',
+      'musicxmlDropUnknownArticulations', 'mnxTempo', 'mnxPretty', 'mnxValidate']) {
       if (typeof saved[id] === 'boolean') elements[id].checked = saved[id];
     }
     for (const id of ['musicxmlCueLayer', 'musicxmlPitchDisplay', 'mnxCueLayer']) {
@@ -262,6 +264,7 @@ function conversionOptions() {
     includeTempo: formatKey === 'musicxml' ? elements.musicxmlTempo.checked : elements.mnxTempo.checked,
     allFontsAvailable: formatKey === 'musicxml' && elements.musicxmlAllFonts.checked,
     useFinaleRestPosition: formatKey === 'musicxml' && elements.musicxmlFinaleRestPosition.checked,
+    dropUnknownArticulations: formatKey === 'musicxml' && elements.musicxmlDropUnknownArticulations.checked,
     pitchDisplayMode: formatKey === 'musicxml' ? Number(elements.musicxmlPitchDisplay.value || 0) : 0,
     indentSpaces: formatKey === 'mnx' && elements.mnxPretty.checked ? 2 : -1,
     validate: formatKey === 'mnx' && elements.mnxValidate.checked,
@@ -282,6 +285,7 @@ function reportOptions(options) {
   if (formatKey === 'musicxml') {
     result['All source fonts are available'] = options.allFontsAvailable;
     result['Use Finale rest positions'] = options.useFinaleRestPosition;
+    result['Leave out unrecognized articulations'] = options.dropUnknownArticulations;
     result['Pitch display'] = ['Preserve source setting', 'Written pitch', 'Concert pitch'][options.pitchDisplayMode];
     result.Documents = options.selectedOutputs.join(', ');
   }
