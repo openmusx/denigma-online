@@ -34,8 +34,8 @@ Existing meaningful options are:
 
 | Format | Denigma options exposed by the site |
 | --- | --- |
-| MusicXML | `includeTempoTool`, `allFontsAvailable`, `useFinaleRestPosition`, `cueLayer`, score/linked-part selection |
-| MNX | `includeTempoTool`, `splitInstruments`, `indentSpaces`, `cueLayer` |
+| MusicXML | `includeTempoTool`, `allFontsAvailable`, `useFinaleRestPosition`, `dropUnknownArticulations`, `cueLayer`, score/linked-part selection |
+| MNX | `includeTempoTool`, `indentSpaces`, `cueLayer` |
 | EnigmaXML | None |
 
 MusicXML's existing `allPartsAndScore` mode emits score first, followed by the

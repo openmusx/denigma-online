@@ -100,6 +100,14 @@
             <span id="musicxmlFinaleRestPositionHint" role="tooltip" class="hint-bubble">Preserves Finale's original position for frozen whole rests. This may improve compatibility with MuseScore 4. Leave it off for SMuFL positioning, which is preferred by Dorico and may be required by future importers.</span>
           </span>
         </div>
+        <div class="check-row">
+          <input id="musicxmlDropUnknownArticulations" type="checkbox" aria-describedby="musicxmlDropUnknownArticulationsHint">
+          <label for="musicxmlDropUnknownArticulations">Leave out unrecognized articulations</label>
+          <span class="hint">
+            <button type="button" class="hint-toggle" aria-label="More about “Leave out unrecognized articulations”">?</button>
+            <span id="musicxmlDropUnknownArticulationsHint" role="tooltip" class="hint-bubble">Articulations whose symbol Denigma does not recognize are normally exported as text at the note. Check this box not to export them.</span>
+          </span>
+        </div>
         <div class="label-row">
           <label for="musicxmlPitchDisplay" class="label">Pitch display</label>
           <span class="hint">
@@ -136,7 +144,6 @@
             <span id="mnxTempoHint" role="tooltip" class="hint-bubble">Exports tempo changes created with the Tempo Tool or the JW Tempo plugin.</span>
           </span>
         </div>
-        <label class="check-row"><input id="mnxSplit" type="checkbox"> <span>Split instruments into separate MNX parts</span></label>
         <label class="check-row"><input id="mnxPretty" type="checkbox" checked> <span>Pretty-print JSON</span></label>
         <div class="check-row">
           <input id="mnxValidate" type="checkbox" aria-describedby="mnxValidateHint">

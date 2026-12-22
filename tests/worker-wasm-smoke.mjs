@@ -125,10 +125,22 @@ try {
       }
     }
   }
+  // Every arrow in this file is an unrecognized articulation, exported as words unless dropped.
+  const arrows = await readFile(new URL('data/arrow_glyphs.musx', import.meta.url));
+  nonlegacy.send({ type: 'inspect', requestId: 20, buffer: arrows, fileName: 'arrow_glyphs.musx' });
+  assert.equal((await nonlegacy.receive('inspected', 20)).success, true);
+  for (const [requestId, dropUnknownArticulations, expectedWords] of [[21, false, 6], [22, true, 0]]) {
+    nonlegacy.send({ type: 'convert', requestId,
+      options: { format: 0, selectedOutputs: [0], indentSpaces: 2, cueLayer: 0, dropUnknownArticulations } });
+    const converted = await nonlegacy.receive('converted', requestId);
+    assert.equal(converted.success, true);
+    const xml = new TextDecoder().decode(converted.outputs[0].data);
+    assert.equal(xml.match(/<words[ >]/g)?.length ?? 0, expectedWords);
+  }
   const damaged = (await readFile(new URL('data/F300-baseline.mus', import.meta.url))).subarray(0, 1024);
   nonlegacy.send({ type: 'inspect', requestId: 2, buffer: damaged, fileName: 'damaged' });
   const badResult = await nonlegacy.receive('inspected', 2);
   assert.equal(badResult.success, false);
   assert.match(badResult.diagnostics.map(({ message }) => message).join('\n'), /Damaged legacy/);
 } finally { await nonlegacy.worker.terminate(); }
-console.log('Built worker: legacy detection, resource failure/recovery, cache, override, defaults, MUSX, MusicXML pitch display, and damaged MUS passed.');
+console.log('Built worker: legacy detection, resource failure/recovery, cache, override, defaults, MUSX, MusicXML pitch display, unrecognized articulations, and damaged MUS passed.');

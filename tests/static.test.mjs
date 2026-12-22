@@ -74,6 +74,11 @@ test('MusicXML can preserve Finale whole-rest positions', async () => {
   assert.match(html, /id="musicxmlFinaleRestPositionHint" role="tooltip" class="hint-bubble">[^<]{20,}</);
   assert.match(app, /useFinaleRestPosition: formatKey === 'musicxml' && elements\.musicxmlFinaleRestPosition\.checked/);
   assert.match(worker, /options\.useFinaleRestPosition \? 1 : 0/);
+  assert.match(html, /id="musicxmlDropUnknownArticulations"[^>]*aria-describedby="musicxmlDropUnknownArticulationsHint"/);
+  assert.doesNotMatch(html, /id="musicxmlDropUnknownArticulations"[^>]*checked/);
+  assert.match(html, /id="musicxmlDropUnknownArticulationsHint" role="tooltip" class="hint-bubble">[^<]{20,}</);
+  assert.match(app, /dropUnknownArticulations: formatKey === 'musicxml' && elements\.musicxmlDropUnknownArticulations\.checked/);
+  assert.match(worker, /options\.dropUnknownArticulations \? 1 : 0/);
 });
 
 test('conversion preferences are stored locally without cookies', async () => {

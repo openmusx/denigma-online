@@ -148,7 +148,6 @@ function convert(options) {
         options.includeTempo ? 1 : 0,
         options.allFontsAvailable ? 1 : 0,
         options.useFinaleRestPosition ? 1 : 0,
-        options.splitInstruments ? 1 : 0,
         options.indentSpaces,
         options.cueLayer,
         options.pitchDisplayMode ?? 0,
@@ -156,6 +155,7 @@ function convert(options) {
         selections.length,
         0, // writeGapReport: the site never reads the MNX gap report
         options.validate ? 1 : 0,
+        options.dropUnknownArticulations ? 1 : 0,
         resourceHandle
       );
       if (!resultPointer) throw new Error('Denigma did not return a conversion result.');
